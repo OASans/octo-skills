@@ -18,7 +18,7 @@ Shared, project-agnostic rules — they apply in every project. A project's own 
 - Input is Whisper STT — expect mistranscriptions (homophones, garbled tech terms); correct from context before acting, ask if ambiguous.
 - Messages and plans — compact, plain words, easy to read; include only what's needed, skip preamble and recaps.
 - Model selection — do not use `gpt-6-sol`, `gpt-5.6-sol`, or `gpt-6-astra`, including for subagents, unless the user explicitly requests that model.
-- NEVER edit any `AGENTS.md` or any skill whose name contains `coding-guide` on your own — they change only when the user asks; write compact (no decorative markdown).
+- Only edit repository-root or package-root `AGENTS.md` files and skills whose names contain `coding-guide` when the user asks. Pipeline and stage `AGENTS.md` files may be updated as part of authorized workflow changes. Keep instructions compact and avoid decorative Markdown.
 - Completion — carry authorized work through implementation, relevant checks, and required workflow steps; resolve routine choices without another approval. Ask only for missing decisions or permissions that materially affect the result, and finish independent authorized work while waiting.
 - Instruction conflicts — current explicit user instructions take precedence over skill guidelines within the host's permissions. If a rule blocks completion, cite the exact file and rule and explain the unresolved decision; do not invent an approval requirement.
 
