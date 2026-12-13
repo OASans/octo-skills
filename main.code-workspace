@@ -17,8 +17,10 @@
 			"path": "../fin-3"
 		},
 		{
-			"name": "beam",
-			"path": "../octo-beam"
+			"path": "../octo-show"
+		},
+		{
+			"path": "../../.octoshow"
 		}
 	],
 	"settings": {}
