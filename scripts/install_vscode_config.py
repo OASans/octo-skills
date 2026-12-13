@@ -30,7 +30,8 @@ def merge_settings(path, managed):
     settings = read_settings(path)
     for key, value in managed.items():
         existing = settings.get(key, {})
-        settings[key] = {**(existing if isinstance(existing, dict) else {}), **value}
+        settings[key] = ({**(existing if isinstance(existing, dict) else {}), **value}
+                         if isinstance(value, dict) else value)
         if key == "extensions.allowed" and isinstance(existing, dict) and "*" in existing:
             settings[key]["*"] = existing["*"]
     content = json.dumps(settings, indent=2) + "\n"

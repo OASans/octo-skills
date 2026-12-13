@@ -11,6 +11,8 @@
     "anthropic.claude-code": false,
     "eamodio.gitlens": false
   },
+  "npm.autoDetect": "off",
+  "search.followSymlinks": false,
   "files.watcherExclude": {
     "**": true
   }

@@ -36,6 +36,18 @@ class SettingsTests(unittest.TestCase):
             merge_settings(path, managed)
             self.assertEqual(path.stat().st_mtime_ns, before)
 
+    def test_scalar_settings_replace_existing_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "settings.json"
+            path.write_text(json.dumps({
+                "npm.autoDetect": "on", "search.followSymlinks": True,
+                "theme": "dark"}))
+            merge_settings(path, {
+                "npm.autoDetect": "off", "search.followSymlinks": False})
+            self.assertEqual(read_settings(path), {
+                "npm.autoDetect": "off", "search.followSymlinks": False,
+                "theme": "dark"})
+
 
 if __name__ == "__main__":
     unittest.main()
