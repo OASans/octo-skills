@@ -18,7 +18,7 @@ status_line = ["model-with-reasoning", "context-usage", "five-hour-limit", "week
 theme = "catppuccin-macchiato"
 
 [features]
-apps = false
+apps = true
 fast_mode = false
 image_generation = false
 memories = false
