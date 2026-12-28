@@ -19,7 +19,6 @@ Codex skills and config, available in ALL projects once installed.
 
 | Skill | Type | Description |
 |-------|------|-------------|
-| `/octo-coding-guide-code` | Reference (guide) | Common rules and language-specific instructions in `languages/` |
 | `/octo-review` | Workflow | One holistic reviewer when independent review is needed; one verifier for concrete failure claims |
 | `/octo-commit` | Workflow | Primary commit path: verify the AGENTS.md workflow was followed, then write a meaningful + compact commit; pushes only when authorized |
 | `/octo-simplify` | Audit (on request) | Full simplification audit through browser GPT-6 Pro; coverage and ranked cleanup plan, no implementation |
@@ -27,7 +26,6 @@ Codex skills and config, available in ALL projects once installed.
 
 ## Skill Relationships
 
-- `octo-coding-guide-code` is the single coding-guide entrypoint, including documentation rules. Its `languages/` directory holds language-specific instructions, starting with Rust.
 - `/octo-review` defaults to one reviewer across the change and relevant guidance, with at most one independent verifier for failure claims. Global instructions own review triggers and freshness.
 - `/octo-commit` enforces the merged AGENTS.md workflow, completes missing authorized steps, and checks that required review/checks cover the current change. It never pushes without user authorization.
 - `/octo-memory` owns explicitly requested transcript audits, global progress tracking, and verified topic publication. Existing knowledge remains available during ordinary tasks.
@@ -40,5 +38,5 @@ Edit skills in `global-config/skills/<name>/SKILL.md`, then run `./install.sh` t
 ## Validation
 
 - Tests live beside their scripts. Run the affected `*_test.py` files directly with Python. For all Python tests: `for test in scripts/*_test.py global-config/skills/*/scripts/*_test.py; do python3 "$test" || exit; done`.
-- For skill/prompt changes, check skill names against their directories, referenced paths, and changed invocation policies directly. Model/prompt comparisons follow the common coding guide's temporary-work rule.
+- For skill/prompt changes, check skill names against their directories, referenced paths, and changed invocation policies directly. Run model or prompt comparisons only on request and keep temporary work in an ignored project directory.
 - Check shell syntax with `bash -n` for changed scripts and parse changed JSON/TOML/YAML. Rerun only affected checks after fixes.
