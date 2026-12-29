@@ -34,8 +34,7 @@ done
 
 echo "Installing Codex config to: $CODEX_DIR"
 
-# install_skills <target-skills-dir>: mirror global-config/skills/* into the target EXACTLY —
-# a skill removed from this package is removed there on install.
+# Mirror global skills and remove stale copies. octo-review stays in the package.
 install_skills() {
     local target="$1" installed_dir name skill_dir
     mkdir -p "$target"
@@ -51,6 +50,7 @@ install_skills() {
         [ -d "$skill_dir" ] || continue   # no-match glob; nothing to copy (don't wipe the target)
         name="$(basename "$skill_dir")"
         rm -rf "$target/$name"
+        [ "$name" = octo-review ] && continue
         cp -r "$skill_dir" "$target/$name"
     done
     echo "  Installed skills -> $target"
@@ -83,8 +83,14 @@ install_skills "$CODEX_DIR/skills"
 # Reusable Codex agents. Preserve unrelated personal agents in the target.
 for agent_file in "$GLOBAL_CONFIG_DIR/codex-agents"/*.toml; do
     [ -f "$agent_file" ] || continue
-    install_file "$agent_file" "$CODEX_DIR/agents/$(basename "$agent_file")" \
-        "Codex agent $(basename "$agent_file" .toml)"
+    agent_name="$(basename "$agent_file" .toml)"
+    case "$agent_name" in
+        octo-reviewer|octo-review-verifier)
+            rm -f "$CODEX_DIR/agents/$agent_name.toml"
+            continue
+            ;;
+    esac
+    install_file "$agent_file" "$CODEX_DIR/agents/$agent_name.toml" "Codex agent $agent_name"
 done
 
 install_file "$GLOBAL_CONFIG_DIR/global-AGENTS.md" "$CODEX_DIR/AGENTS.md" "AGENTS.md"
@@ -480,5 +486,4 @@ echo "Done. Installed skills:"
 ls -1 "$CODEX_DIR/skills/"
 echo ""
 echo "Skills are available in ALL projects from $CODEX_DIR/skills/."
-echo "Codex review agents are available in ALL projects from $CODEX_DIR/agents/."
 echo "Project-specific skills go in <project>/.codex/skills/."

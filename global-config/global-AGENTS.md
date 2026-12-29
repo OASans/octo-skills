@@ -33,5 +33,4 @@ These rules apply across projects. Each project owns its engineering and verific
 ## Workflow
 
 1. `git pull` first — start from a clean, synced tree (session-start auto-pull may have done this; confirm).
-2. Follow the project's workflow and verification requirements. Resolve issues within scope and report concrete blockers.
-3. Inspect every change. Run `/octo-review` when requested, for substantial behavior or contract changes, concrete high-impact effects, or material unresolved correctness uncertainty. Resolve actionable in-scope findings. Inspect minor fixes directly and independently review substantial later changes, including consequential conflict resolutions. When skipping independent review, give a brief reason.
+2. Follow the project's workflow and verification requirements. Inspect the changes, resolve issues within scope and report concrete blockers.
