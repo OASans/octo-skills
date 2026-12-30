@@ -26,9 +26,8 @@ These rules apply across projects. Each project owns its engineering and verific
 
 ## Memory
 
-- Use project `knowledge-*` skills for selective memory retrieval. Run `/octo-memory` only when the user explicitly requests a memory audit or asks to remember something; never add capture or transcript analysis to ordinary task completion.
+- Use project `knowledge-*` skills for selective memory retrieval. When the user asks you to remember something, update the most relevant existing project document.
 - Treat remembered facts as scoped guidance: investigate conflicts with current implementation, tests, or authoritative documentation before applying or correcting them. Preserve explicit user constraints.
-- `/octo-memory` owns manual transcript analysis, durable progress tracking, verification, and maintenance.
 
 ## Workflow
 

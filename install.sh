@@ -34,7 +34,7 @@ done
 
 echo "Installing Codex config to: $CODEX_DIR"
 
-# Mirror global skills and remove stale copies. octo-review stays in the package.
+# Mirror global skills and remove stale copies. octo-review and octo-memory stay in the package.
 install_skills() {
     local target="$1" installed_dir name skill_dir
     mkdir -p "$target"
@@ -50,7 +50,9 @@ install_skills() {
         [ -d "$skill_dir" ] || continue   # no-match glob; nothing to copy (don't wipe the target)
         name="$(basename "$skill_dir")"
         rm -rf "$target/$name"
-        [ "$name" = octo-review ] && continue
+        case "$name" in
+            octo-review|octo-memory) continue ;;
+        esac
         cp -r "$skill_dir" "$target/$name"
     done
     echo "  Installed skills -> $target"
